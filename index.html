@@ -597,7 +597,7 @@ select option{background:var(--surface);color:var(--text);}
         </div>
         <div class="panel-body">
           <p style="font-size:13px; color:var(--text2); margin-bottom:16px; line-height:1.5;">
-            Por padrão, o sistema utiliza a chave configurada no arquivo <code>.env</code> do servidor. 
+            Por padrão, o system utiliza a chave configurada no arquivo <code>.env</code> do servidor. 
             Se preferir usar limites da sua conta pessoal da Google AI Studio, insira a sua chave abaixo.
           </p>
           <div class="form-group">
@@ -777,14 +777,12 @@ async function handleResponseError(res, json) {
   return false;
 }
 
-
 function exportarParaPDF(conteudoId, tituloTexto = 'Documento BahAjuda') {
   const elementoConteudo = document.getElementById(conteudoId);
   if (!elementoConteudo) return;
   
   const texto = elementoConteudo.innerText || elementoConteudo.textContent;
   
-  // Cria uma janela temporária para impressão limpa
   const janelaImpressao = window.open('', '_blank');
   janelaImpressao.document.write(`
     <!DOCTYPE html>
@@ -968,10 +966,11 @@ async function gerarTexto() {
 
     document.getElementById('resultado-gerar').scrollIntoView({ behavior: 'smooth', block: 'start' });
     showToast('Texto gerado com sucesso!');
-  } catch {
+  } catch (error) {
     hideLoading();
     document.getElementById('btn-gerar').disabled = false;
-    showToast('Erro de conexão com o backend.', 'error');
+    showToast('Erro de conexão: ' + error.message, 'error');
+    console.error('Detalhes do erro:', error);
   }
 }
 
@@ -1001,9 +1000,10 @@ async function humanizarTexto() {
     document.getElementById('observacoes-humanizar').textContent = d.observacoes || '';
     document.getElementById('resultado-humanizar').scrollIntoView({ behavior: 'smooth', block: 'start' });
     showToast('Texto humanizado com sucesso!');
-  } catch {
+  } catch (error) {
     hideLoading();
-    showToast('Erro de conexão com o backend.', 'error');
+    showToast('Erro de conexão: ' + error.message, 'error');
+    console.error('Detalhes do erro:', error);
   }
 }
 
@@ -1071,9 +1071,10 @@ async function corrigirTexto() {
     document.getElementById('texto-revisado').textContent = d.texto_revisado || '';
     document.getElementById('resultado-corrigir').scrollIntoView({ behavior: 'smooth', block: 'start' });
     showToast('Correção concluída!');
-  } catch {
+  } catch (error) {
     hideLoading();
-    showToast('Erro de conexão com o backend.', 'error');
+    showToast('Erro de conexão: ' + error.message, 'error');
+    console.error('Detalhes do erro:', error);
   }
 }
 
