@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BahAjuda — Escrita Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --surface2:#f0efe9;
+  --border:#d4d2c8;
+  --border2:#b8b5a9;
+  --text:#1c1b18;
+  --text2:#5c5a54;
+  --text3:#8a887f;
+  --accent:#3a3833;
+  --accent-soft:#e8e6e0;
+  --danger:#a32d2d;
+  --success:#3b6d11;
+  --radius:10px;
+  --radius-lg:16px;
+  --shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.1),0 2px 4px rgba(0,0,0,0.06);
+  --font:'DM Sans',system-ui,sans-serif;
+  --font-serif:'DM Serif Display',Georgia,serif;
+  --transition:200ms cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="dark"]{
+  --bg:#18171a;
+  --surface:#222128;
+  --surface2:#2a292f;
+  --border:#38363d;
+  --border2:#4a4750;
+  --text:#f0efe9;
+  --text2:#a8a6a0;
+  --text3:#6e6c66;
+  --accent:#d4d0c8;
+  --accent-soft:#2e2c33;
+}
+html{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;transition:background var(--transition),color var(--transition)}
+body{min-height:100vh;display:flex;flex-direction:column}
+
+/* TOP BAR */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  backdrop-filter:blur(8px);
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-serif);
+  font-size:1.3rem;
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:-0.02em;
+}
+.logo-mark{
+  width:32px;height:32px;
+  background:var(--accent);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark i{color:var(--bg);font-size:17px;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.clock-widget{
+  font-size:13px;font-weight:500;color:var(--text2);
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 12px;
+  display:flex;align-items:center;gap:6px;
+  min-width:82px;justify-content:center;
+}
+.icon-btn{
+  width:36px;height:36px;border:1px solid var(--border);
+  background:var(--surface2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text2);font-size:17px;
+  transition:background var(--transition),color var(--transition),border-color var(--transition);
+}
+.icon-btn:hover{background:var(--accent-soft);color:var(--text);border-color:var(--border2);}
+
+/* LAYOUT */
+.wrapper{flex:1;display:grid;grid-template-columns:260px 1fr;max-width:1200px;width:100%;margin:0 auto;padding:2rem;gap:2rem;}
+@media(max-width:760px){.wrapper{grid-template-columns:1fr;padding:1rem}}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:6px;}
+.sidebar-label{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);padding:0 8px;margin-bottom:2px;margin-top:12px;}
+.sidebar-label:first-child{margin-top:0;}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;
+  border-radius:var(--radius);
+  cursor:pointer;
+  color:var(--text2);
+  font-size:14px;font-weight:400;
+  transition:all var(--transition);
+  border:1px solid transparent;
+}
+.nav-item i{font-size:17px;flex-shrink:0;}
+.nav-item:hover{background:var(--surface2);color:var(--text);}
+.nav-item.active{background:var(--accent);color:var(--bg);border-color:transparent;}
+.nav-item.active i{opacity:0.9;}
+.sidebar-divider{height:1px;background:var(--border);margin:8px 0;}
+
+/* SAVED SECTION */
+.saved-list{display:flex;flex-direction:column;gap:4px;}
+.saved-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;color:var(--text2);
+  transition:all var(--transition);
+  border:1px solid transparent;
+}
+.saved-item:hover{background:var(--surface2);color:var(--text);}
+.saved-item i{font-size:14px;flex-shrink:0;color:var(--text3);}
+.saved-item .saved-title{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.saved-item .del-btn{opacity:0;font-size:13px;color:var(--danger);padding:2px;border-radius:4px;}
+.saved-item:hover .del-btn{opacity:1;}
+.saved-empty{font-size:13px;color:var(--text3);padding:6px 10px;font-style:italic;}
+
+/* MAIN CONTENT */
+.main{display:flex;flex-direction:column;gap:1.5rem;}
+
+/* PAGE HEADERS */
+.page-header{display:flex;flex-direction:column;gap:4px;}
+.page-header h1{font-family:var(--font-serif);font-size:1.8rem;font-weight:400;letter-spacing:-0.02em;color:var(--text);}
+.page-header p{font-size:14px;color:var(--text2);}
+
+/* PANELS */
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+}
+.panel-header{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.panel-header i{font-size:18px;color:var(--text3);}
+.panel-header h2{font-size:14px;font-weight:500;color:var(--text);}
+.panel-body{padding:20px;}
+
+/* FORM ELEMENTS */
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.form-group:last-child{margin-bottom:0;}
+label{font-size:13px;font-weight:500;color:var(--text2);}
+input,select,textarea{
+  font-family:var(--font);font-size:14px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:9px 12px;
+  color:var(--text);
+  outline:none;
+  transition:border-color var(--transition),background var(--transition);
+  width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--border2);background:var(--surface);}
+textarea{resize:vertical;min-height:120px;line-height:1.6;}
+select option{background:var(--surface);color:var(--text);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;
+  border-radius:var(--radius);
+  font-family:var(--font);font-size:14px;font-weight:500;
+  cursor:pointer;
+  transition:all var(--transition);
+  border:1px solid transparent;
+}
+.btn-primary{background:var(--accent);color:var(--bg);}
+.btn-primary:hover{opacity:0.88;}
+.btn-primary:disabled{opacity:0.4;cursor:not-allowed;}
+.btn-secondary{background:var(--surface2);color:var(--text);border-color:var(--border);}
+.btn-secondary:hover{background:var(--accent-soft);border-color:var(--border2);}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--border);}
+.btn-danger:hover{background:#fcebeb;border-color:#f09595;}
+[data-theme="dark"] .btn-danger:hover{background:#501313;}
+.btn i{font-size:16px;}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* RESULTS */
+.result-box{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:16px;
+  white-space:pre-wrap;
+  line-height:1.8;
+  font-size:14px;
+  color:var(--text);
+  min-height:100px;
+}
+.result-meta{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;
+}
+.badge{
+  font-size:11px;font-weight:500;
+  padding:3px 10px;border-radius:20px;
+  background:var(--accent-soft);color:var(--text2);
+  border:1px solid var(--border);
+  display:flex;align-items:center;gap:4px;
+}
+.badge i{font-size:12px;}
+
+/* CORREÇÃO DISPLAY */
+.nota-display{
+  display:flex;align-items:baseline;gap:8px;margin-bottom:16px;
+}
+.nota-number{font-family:var(--font-serif);font-size:2.8rem;font-weight:400;color:var(--text);}
+.nota-label{font-size:13px;color:var(--text2);}
+.competencia-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px;
+  margin-bottom:8px;
+}
+.competencia-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.competencia-nome{font-size:13px;font-weight:500;color:var(--text);}
+.competencia-nota{font-size:13px;font-weight:600;color:var(--text2);}
+.competencia-body{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:8px;}
+.tag-list{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;}
+.tag.pos{background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97;}
+.tag.neg{background:#fcebeb;color:#a32d2d;border:1px solid #f7c1c1;}
+[data-theme="dark"] .tag.pos{background:#173404;color:#c0dd97;border-color:#3b6d11;}
+[data-theme="dark"] .tag.neg{background:#501313;color:#f7c1c1;border-color:#a32d2d;}
+.erro-item{
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px;margin-bottom:8px;font-size:13px;
+}
+.erro-original{color:var(--danger);font-style:italic;margin-bottom:4px;}
+.erro-corrigido{color:var(--success);margin-bottom:4px;}
+.erro-exp{color:var(--text2);}
+.secao-titulo{font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;margin-top:18px;}
+
+/* LOADING ANIMATION */
+.loading-overlay{
+  display:none;
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;
+}
+.loading-overlay.active{display:flex;}
+.loading-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:40px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  min-width:260px;max-width:320px;
+  box-shadow:var(--shadow-md);
+}
+.loading-spinner{
+  width:48px;height:48px;position:relative;
+}
+.loading-spinner::before,
+.loading-spinner::after{
+  content:'';position:absolute;
+  border-radius:50%;
+}
+.loading-spinner::before{
+  inset:0;border:2px solid var(--border);
+}
+.loading-spinner::after{
+  inset:0;border:2px solid transparent;
+  border-top-color:var(--accent);
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-dots{display:flex;gap:6px;}
+.loading-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--border2);
+  animation:pulse-dot 1.4s ease-in-out infinite;
+}
+.loading-dot:nth-child(2){animation-delay:0.2s;}
+.loading-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes pulse-dot{0%,80%,100%{opacity:0.3;transform:scale(0.8)}40%{opacity:1;transform:scale(1)}}
+.loading-msg{font-size:13px;color:var(--text2);text-align:center;line-height:1.5;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:2000;display:flex;flex-direction:column;gap:8px;}
+.toast{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px 16px;font-size:13px;color:var(--text);
+  box-shadow:var(--shadow-md);display:flex;align-items:center;gap:8px;
+  animation:slide-up 0.3s ease;
+  max-width:280px;
+}
+.toast.success{border-left:3px solid var(--success);}
+.toast.error{border-left:3px solid var(--danger);}
+.toast i.success-icon{color:var(--success);}
+.toast i.error-icon{color:var(--danger);}
+@keyframes slide-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+
+/* STATS BAR */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.stat-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;
+}
+.stat-num{font-family:var(--font-serif);font-size:1.6rem;font-weight:400;color:var(--text);}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* EMPTY STATE */
+.empty-state{
+  text-align:center;padding:48px 24px;color:var(--text3);
+}
+.empty-state i{font-size:36px;margin-bottom:12px;display:block;}
+.empty-state p{font-size:14px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" onclick="navigate('gerar')" style="cursor:pointer">
+    <div class="logo-mark"><i class="ti ti-pencil" aria-hidden="true"></i></div>
+    BahAjuda
+  </a>
+  <div class="topbar-right">
+    <div class="clock-widget" aria-live="polite">
+      <i class="ti ti-clock" aria-hidden="true"></i>
+      <span id="clock">--:--</span>
+    </div>
+    <button class="icon-btn" id="theme-toggle" title="Alternar tema" aria-label="Alternar entre tema claro e escuro">
+      <i class="ti ti-moon" id="theme-icon" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<div class="wrapper">
+  <nav class="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-label">Ferramentas</div>
+    <div class="nav-item active" onclick="navigate('gerar')" data-page="gerar" tabindex="0" role="button">
+      <i class="ti ti-file-text" aria-hidden="true"></i> Gerar Texto
+    </div>
+    <div class="nav-item" onclick="navigate('humanizar')" data-page="humanizar" tabindex="0" role="button">
+      <i class="ti ti-users" aria-hidden="true"></i> Humanizar
+    </div>
+    <div class="nav-item" onclick="navigate('corrigir')" data-page="corrigir" tabindex="0" role="button">
+      <i class="ti ti-checkup-list" aria-hidden="true"></i> Corrigir Redação
+    </div>
+    
+    <div class="nav-item" onclick="navigate('configuracoes')" data-page="configuracoes" tabindex="0" role="button">
+      <i class="ti ti-settings" aria-hidden="true"></i> Configurações
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Rascunhos Salvos</div>
+    <div class="saved-list" id="saved-list"></div>
+  </nav>
+
+  <main class="main" aria-live="polite">
+
+    <section class="page active" id="page-gerar" aria-label="Gerar texto">
+      <div class="page-header">
+        <h1>Gerar Texto</h1>
+        <p>Crie redações, poemas, cordéis, crônicas e muito mais com IA.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+          <h2>Configurações de geração</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tipo">Tipo de texto</label>
+              <select id="tipo" aria-label="Tipo de texto">
+                <option value="redação">Redação</option>
+                <option value="poema">Poema</option>
+                <option value="versinho">Versinho</option>
+                <option value="cordel">Cordel</option>
+                <option value="crônica">Crônica</option>
+                <option value="conto">Conto</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tema">Tema</label>
+              <input type="text" id="tema" placeholder="Ex: impacto da tecnologia na educação" aria-label="Tema do texto" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="linhas">Linhas aproximadas</label>
+              <input type="number" id="linhas" value="20" min="5" max="100" aria-label="Número de linhas" />
+            </div>
+            <div class="form-group">
+              <label for="paragrafos">Número de parágrafos</label>
+              <input type="number" id="paragrafos" value="4" min="1" max="20" aria-label="Número de parágrafos" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="instrucoes">Instruções extras (opcional)</label>
+            <input type="text" id="instrucoes" placeholder="Ex: use linguagem formal, mencione dados históricos..." aria-label="Instruções extras" />
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="gerarTexto()" id="btn-gerar">
+              <i class="ti ti-sparkles" aria-hidden="true"></i> Gerar texto
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultado-gerar" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <i class="ti ti-file-description" aria-hidden="true"></i>
+            <h2 id="result-title-gerar">Resultado</h2>
+          </div>
+          <div class="panel-body">
+            <div class="result-meta" id="result-meta-gerar"></div>
+            <div class="result-box" id="result-text-gerar"></div>
+            <div style="margin-top:12px;" id="dicas-container">
+              <div class="secao-titulo">Dicas de melhoria</div>
+              <div id="dicas-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+            <div class="btn-group" style="margin-top:16px;">
+              <button class="btn btn-secondary" onclick="copiarTexto('result-text-gerar')">
+                <i class="ti ti-copy" aria-hidden="true"></i> Copiar
+              </button>
+              <button class="btn btn-secondary" onclick="salvarRascunho()">
+                <i class="ti ti-bookmark" aria-hidden="true"></i> Salvar rascunho
+              </button>
+              <button class="btn btn-secondary" onclick="exportarParaPDF('result-text-gerar', document.getElementById('result-title-gerar').textContent)">
+                <i class="ti ti-file-type-pdf" aria-hidden="true"></i> Salvar em PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-humanizar" aria-label="Humanizar texto">
+      <div class="page-header">
+        <h1>Humanizar Texto</h1>
+        <p>Torne textos artificiais mais naturais, fluidos e autênticos.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <i class="ti ti-users" aria-hidden="true"></i>
+          <h2>Texto original</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label for="texto-humanizar">Cole o texto aqui</label>
+            <textarea id="texto-humanizar" placeholder="Cole aqui o texto que deseja humanizar (mínimo 30 caracteres)..." rows="6" aria-label="Texto para humanizar"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="humanizarTexto()">
+            <i class="ti ti-wand" aria-hidden="true"></i> Humanizar
+          </button>
+        </div>
+      </div>
+
+      <div id="resultado-humanizar" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <i class="ti ti-sparkles" aria-hidden="true"></i>
+            <h2>Texto humanizado</h2>
+          </div>
+          <div class="panel-body">
+            <div class="result-box" id="result-text-humanizar"></div>
+            <div style="margin-top:12px;">
+              <div class="secao-titulo">Observações</div>
+              <p style="font-size:13px;color:var(--text2);line-height:1.6;" id="observacoes-humanizar"></p>
+            </div>
+            <div class="btn-group" style="margin-top:16px;">
+              <button class="btn btn-secondary" onclick="copiarTexto('result-text-humanizar')">
+                <i class="ti ti-copy" aria-hidden="true"></i> Copiar
+              </button>
+              <button class="btn btn-secondary" onclick="salvarRascunhoHumanizado()">
+                <i class="ti ti-bookmark" aria-hidden="true"></i> Salvar rascunho
+              </button>
+              <button class="btn btn-secondary" onclick="exportarParaPDF('result-text-humanizar', 'Texto Humanizado')">
+                <i class="ti ti-file-type-pdf" aria-hidden="true"></i> Salvar em PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-corrigir" aria-label="Corrigir redação">
+      <div class="page-header">
+        <h1>Corrigir Redação</h1>
+        <p>Receba uma avaliação detalhada da sua redação por banca de vestibular.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <i class="ti ti-checkup-list" aria-hidden="true"></i>
+          <h2>Enviar para correção</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label for="banca">Banca de vestibular</label>
+            <select id="banca" aria-label="Banca de vestibular">
+              <option value="ENEM">ENEM</option>
+              <option value="FUVEST">FUVEST</option>
+              <option value="UNICAMP">UNICAMP</option>
+              <option value="UFMG">UFMG</option>
+              <option value="UFRJ">UFRJ</option>
+              <option value="UFPR">UFPR</option>
+              <option value="UFSC">UFSC</option>
+              <option value="UFG">UFG</option>
+              <option value="UFBA">UFBA</option>
+              <option value="UFRGS">UFRGS</option>
+              <option value="UNB">UNB</option>
+              <option value="UFPE">UFPE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="texto-corrigir">Texto da redação</label>
+            <textarea id="texto-corrigir" placeholder="Cole aqui sua redação para correção (mínimo 100 caracteres)..." rows="10" aria-label="Texto da redação" style="min-height:180px;"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="corrigirTexto()">
+            <i class="ti ti-send" aria-hidden="true"></i> Enviar para correção
+          </button>
+        </div>
+      </div>
+
+      <div id="resultado-corrigir" style="display:none">
+        <div class="panel">
+          <div class="panel-header">
+            <i class="ti ti-chart-bar" aria-hidden="true"></i>
+            <h2>Resultado da correção</h2>
+          </div>
+          <div class="panel-body">
+            <div class="nota-display">
+              <span class="nota-number" id="nota-geral-display">—</span>
+              <span class="nota-label" id="nota-label-display">pontos</span>
+            </div>
+            <p style="font-size:14px;color:var(--text2);margin-bottom:16px;" id="resumo-geral"></p>
+
+            <div class="secao-titulo">Competências avaliadas</div>
+            <div id="competencias-list"></div>
+
+            <div class="secao-titulo">Erros gramaticais</div>
+            <div id="erros-list"></div>
+
+            <div class="secao-titulo">Sugestões de melhoria</div>
+            <div id="sugestoes-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;"></div>
+
+            <div class="secao-titulo">Texto revisado</div>
+            <div class="result-box" id="texto-revisado"></div>
+            <div class="btn-group" style="margin-top:12px;">
+              <button class="btn btn-secondary" onclick="copiarTexto('texto-revisado')">
+                <i class="ti ti-copy" aria-hidden="true"></i> Copiar revisado
+              </button>
+              <button class="btn btn-secondary" onclick="exportarParaPDF('texto-revisado', 'Redação Corrigida e Revisada - ' + document.getElementById('banca').value)">
+                <i class="ti ti-file-type-pdf" aria-hidden="true"></i> Salvar em PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-configuracoes" aria-label="Configurações da API">
+      <div class="page-header">
+        <h1>Configurações</h1>
+        <p>Gerencie a sua chave de acesso pessoal às ferramentas inteligentes.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <i class="ti ti-key" aria-hidden="true"></i>
+          <h2>Chave de API Pessoal (Gemini AI)</h2>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:13px; color:var(--text2); margin-bottom:16px; line-height:1.5;">
+            Por padrão, o sistema utiliza a chave configurada no arquivo <code>.env</code> do servidor. 
+            Se preferir usar limites da sua conta pessoal da Google AI Studio, insira a sua chave abaixo.
+          </p>
+          <div class="form-group">
+            <label for="user-api-key">A sua Chave de API (GEMINI_API_KEY)</label>
+            <input type="password" id="user-api-key" placeholder="AIzaSy..." aria-label="Chave de API pessoal" />
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="salvarChavePessoal()">
+              <i class="ti ti-device-floppy" aria-hidden="true"></i> Salvar Chave
+            </button>
+            <button class="btn btn-danger" onclick="limparChavePessoal()">
+              <i class="ti ti-trash" aria-hidden="true"></i> Limpar e usar Padrão
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="loading-overlay" id="loading-overlay" role="status" aria-label="Processando">
+  <div class="loading-card">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <div class="loading-dots" aria-hidden="true">
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+      <div class="loading-dot"></div>
+    </div>
+    <p class="loading-msg" id="loading-msg">Processando a sua solicitação...</p>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script>
+const API_BASE = 'https://bah-backend.vercel.app/';
+
+const loadingMsgs = {
+  gerar: [
+    'Escolhendo as palavras certas...',
+    'Construindo parágrafos com cuidado...',
+    'A IA está escrevendo para si...',
+    'Finalizando o texto...'
+  ],
+  humanizar: [
+    'Tornando o texto mais natural...',
+    'Ajustando o ritmo e o fluxo...',
+    'Adicionando expressividade...'
+  ],
+  corrigir: [
+    'Analisando a sua redação...',
+    'Avaliando competências...',
+    'Identificando pontos de melhoria...',
+    'Preparando o relatório completo...'
+  ]
+};
+
+let savedDrafts = JSON.parse(localStorage.getItem('bahajuda_drafts') || '[]');
+let loadingInterval = null;
+let currentResult = null;
+
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m;
+}
+updateClock();
+setInterval(updateClock, 10000);
+
+const themeToggle = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const savedTheme = localStorage.getItem('bahajuda_theme') || 'light';
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeIcon.className = savedTheme === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+
+themeToggle.addEventListener('click', () => {
+  const curr = document.documentElement.getAttribute('data-theme');
+  const next = curr === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  themeIcon.className = next === 'dark' ? 'ti ti-sun' : 'ti ti-moon';
+  localStorage.setItem('bahajuda_theme', next);
+});
+
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  
+  const targetPage = document.getElementById('page-' + page);
+  if(targetPage) targetPage.classList.add('active');
+  
+  const targetNav = document.querySelector('[data-page="' + page + '"]');
+  if(targetNav) targetNav.classList.add('active');
+}
+
+document.querySelectorAll('.nav-item[tabindex]').forEach(el => {
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') el.click(); });
+});
+
+function showLoading(type) {
+  const overlay = document.getElementById('loading-overlay');
+  const msgEl = document.getElementById('loading-msg');
+  overlay.classList.add('active');
+  const msgs = loadingMsgs[type] || ['Processando...'];
+  let i = 0;
+  msgEl.textContent = msgs[0];
+  loadingInterval = setInterval(() => {
+    i = (i + 1) % msgs.length;
+    msgEl.textContent = msgs[i];
+  }, 2200);
+}
+
+function hideLoading() {
+  document.getElementById('loading-overlay').classList.remove('active');
+  if (loadingInterval) clearInterval(loadingInterval);
+}
+
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `<i class="ti ${type === 'success' ? 'ti-circle-check success-icon' : 'ti-alert-circle error-icon'}" aria-hidden="true"></i>${msg}`;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// ─── GESTÃO DA CHAVE DE API PESSOAL ──────────────────────────────────────────
+
+function obterHeaders() {
+  const headers = { 'Content-Type': 'application/json' };
+  const chavePessoal = localStorage.getItem('bahajuda_user_key');
+  if (chavePessoal) {
+    headers['Authorization'] = 'Bearer ' + chavePessoal;
+  }
+  return headers;
+}
+
+function carregarChavePessoalNaInterface() {
+  const chave = localStorage.getItem('bahajuda_user_key');
+  if (chave) {
+    document.getElementById('user-api-key').value = chave;
+  }
+}
+
+function salvarChavePessoal() {
+  const chave = document.getElementById('user-api-key').value.trim();
+  if (!chave) {
+    showToast('Por favor, insira uma chave válida.', 'error');
+    return;
+  }
+  localStorage.setItem('bahajuda_user_key', chave);
+  showToast('Chave de API pessoal guardada com sucesso!');
+}
+
+function limparChavePessoal() {
+  localStorage.removeItem('bahajuda_user_key');
+  document.getElementById('user-api-key').value = '';
+  showToast('Chave removida. O sistema usará o arquivo .env padrão.');
+}
+
+// ─── TRATAMENTO DE ERROS GENÉRICOS E CUSTOMIZADOS ───────────────────────────
+
+async function handleResponseError(res, json) {
+  if (json && json.status === 'error') {
+    showToast(json.message || 'Não foi possível completar a ação. Tente novamente.', 'error');
+    return true;
+  }
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) {
+      showToast('Problema com a sua Chave de API. Revise o token salvo nas Configurações.', 'error');
+    } else {
+      showToast('Ocorreu um erro no servidor. Tente novamente.', 'error');
+    }
+    return true;
+  }
+  return false;
+}
+
+
+function exportarParaPDF(conteudoId, tituloTexto = 'Documento BahAjuda') {
+  const elementoConteudo = document.getElementById(conteudoId);
+  if (!elementoConteudo) return;
+  
+  const texto = elementoConteudo.innerText || elementoConteudo.textContent;
+  
+  // Cria uma janela temporária para impressão limpa
+  const janelaImpressao = window.open('', '_blank');
+  janelaImpressao.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>${tituloTexto}</title>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+        body {
+          font-family: 'DM Sans', sans-serif;
+          color: #1c1b18;
+          line-height: 1.8;
+          padding: 40px;
+          max-width: 800px;
+          margin: 0 auto;
+          background: #ffffff;
+        }
+        .header {
+          border-bottom: 2px solid #3a3833;
+          padding-bottom: 12px;
+          margin-bottom: 30px;
+        }
+        .header h1 {
+          font-size: 24px;
+          margin: 0 0 6px 0;
+          color: #3a3833;
+        }
+        .header .meta {
+          font-size: 13px;
+          color: #5c5a54;
+        }
+        .content {
+          font-size: 15px;
+          white-space: pre-wrap;
+          text-align: justify;
+        }
+        .footer {
+          margin-top: 50px;
+          border-top: 1px solid #d4d2c8;
+          padding-top: 10px;
+          font-size: 12px;
+          color: #8a887f;
+          text-align: center;
+        }
+        @media print {
+          body { padding: 0; }
+          .no-print { display: none; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        <h1>${tituloTexto}</h1>
+        <div class="meta">Gerado via BahAjuda em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'})}</div>
+      </div>
+      <div class="content">${texto}</div>
+      <div class="footer">BahAjuda — Ferramenta de Escrita Inteligente</div>
+      <script>
+        window.onload = function() {
+          window.print();
+          setTimeout(function() { window.close(); }, 500);
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+  janelaImpressao.document.close();
+}
+
+function copiarTexto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => showToast('Texto copiado!')).catch(() => showToast('Não foi possível copiar.', 'error'));
+}
+
+function renderSavedList() {
+  const list = document.getElementById('saved-list');
+  if (!savedDrafts.length) {
+    list.innerHTML = '<div class="saved-empty">Nenhum rascunho salvo.</div>';
+    return;
+  }
+  list.innerHTML = savedDrafts.map((d, i) => `
+    <div class="saved-item" onclick="loadDraft(${i})" tabindex="0" role="button" aria-label="Rascunho: ${d.title}">
+      <i class="ti ti-file-text" aria-hidden="true"></i>
+      <span class="saved-title">${escapeHtml(d.title)}</span>
+      <span class="del-btn" onclick="deleteDraft(event,${i})" title="Remover" aria-label="Remover rascunho"><i class="ti ti-x" aria-hidden="true"></i></span>
+    </div>
+  `).join('');
+}
+
+function deleteDraft(e, i) {
+  e.stopPropagation();
+  savedDrafts.splice(i, 1);
+  localStorage.setItem('bahajuda_drafts', JSON.stringify(savedDrafts));
+  renderSavedList();
+  showToast('Rascunho removido.');
+}
+
+function loadDraft(i) {
+  const d = savedDrafts[i];
+  navigate('gerar');
+  document.getElementById('resultado-gerar').style.display = 'block';
+  document.getElementById('result-title-gerar').textContent = d.title;
+  document.getElementById('result-text-gerar').textContent = d.text;
+  document.getElementById('result-meta-gerar').innerHTML = '';
+  document.getElementById('dicas-container').style.display = 'none';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function salvarRascunho() {
+  const title = document.getElementById('result-title-gerar').textContent || 'Texto sem título';
+  const text = document.getElementById('result-text-gerar').textContent;
+  if (!text) return;
+  savedDrafts.unshift({ title, text, date: new Date().toISOString() });
+  if (savedDrafts.length > 20) savedDrafts.pop();
+  localStorage.setItem('bahajuda_drafts', JSON.stringify(savedDrafts));
+  renderSavedList();
+  showToast('Rascunho salvo!');
+}
+
+function salvarRascunhoHumanizado() {
+  const text = document.getElementById('result-text-humanizar').textContent;
+  if (!text) return;
+  savedDrafts.unshift({ title: 'Texto humanizado', text, date: new Date().toISOString() });
+  if (savedDrafts.length > 20) savedDrafts.pop();
+  localStorage.setItem('bahajuda_drafts', JSON.stringify(savedDrafts));
+  renderSavedList();
+  showToast('Rascunho salvo!');
+}
+
+async function gerarTexto() {
+  const tipo = document.getElementById('tipo').value;
+  const tema = document.getElementById('tema').value.trim();
+  if (!tema) { showToast('Informe um tema para o texto.', 'error'); return; }
+  const num_linhas = parseInt(document.getElementById('linhas').value) || 20;
+  const num_paragrafos = parseInt(document.getElementById('paragrafos').value) || 4;
+  const estilo_extra = document.getElementById('instrucoes').value.trim();
+
+  showLoading('gerar');
+  document.getElementById('btn-gerar').disabled = true;
+
+  try {
+    const res = await fetch(API_BASE + '/generate-text', {
+      method: 'POST',
+      headers: obterHeaders(),
+      body: JSON.stringify({ tipo, tema, num_linhas, num_paragrafos, estilo_extra })
+    });
+    
+    let json = null;
+    try { json = await res.json(); } catch(e) {}
+    
+    hideLoading();
+    document.getElementById('btn-gerar').disabled = false;
+
+    if (await handleResponseError(res, json)) return;
+
+    const d = json.dados;
+    document.getElementById('resultado-gerar').style.display = 'block';
+    document.getElementById('result-title-gerar').textContent = d.titulo || 'Texto gerado';
+    document.getElementById('result-text-gerar').textContent = d.texto || '';
+
+    const meta = document.getElementById('result-meta-gerar');
+    meta.innerHTML = `
+      <span class="badge"><i class="ti ti-tag" aria-hidden="true"></i>${escapeHtml(d.tipo || tipo)}</span>
+      <span class="badge"><i class="ti ti-bookmark" aria-hidden="true"></i>${escapeHtml(d.tema || tema)}</span>
+    `;
+
+    const dicasC = document.getElementById('dicas-container');
+    const dicasList = document.getElementById('dicas-list');
+    if (d.dicas_de_melhoria && d.dicas_de_melhoria.length) {
+      dicasC.style.display = 'block';
+      dicasList.innerHTML = d.dicas_de_melhoria.map(dica =>
+        `<div style="font-size:13px;color:var(--text2);display:flex;gap:8px;align-items:flex-start;"><i class="ti ti-point-filled" style="font-size:10px;margin-top:5px;flex-shrink:0;color:var(--text3);" aria-hidden="true"></i><span>${escapeHtml(dica)}</span></div>`
+      ).join('');
+    } else {
+      dicasC.style.display = 'none';
+    }
+
+    document.getElementById('resultado-gerar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Texto gerado com sucesso!');
+  } catch {
+    hideLoading();
+    document.getElementById('btn-gerar').disabled = false;
+    showToast('Erro de conexão com o backend.', 'error');
+  }
+}
+
+async function humanizarTexto() {
+  const texto = document.getElementById('texto-humanizar').value.trim();
+  if (texto.length < 30) { showToast('O texto deve ter pelo menos 30 caracteres.', 'error'); return; }
+
+  showLoading('humanizar');
+
+  try {
+    const res = await fetch(API_BASE + '/humanize', {
+      method: 'POST',
+      headers: obterHeaders(),
+      body: JSON.stringify({ texto })
+    });
+    
+    let json = null;
+    try { json = await res.json(); } catch(e) {}
+    
+    hideLoading();
+
+    if (await handleResponseError(res, json)) return;
+
+    const d = json.dados;
+    document.getElementById('resultado-humanizar').style.display = 'block';
+    document.getElementById('result-text-humanizar').textContent = d.texto_humanizado || '';
+    document.getElementById('observacoes-humanizar').textContent = d.observacoes || '';
+    document.getElementById('resultado-humanizar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Texto humanizado com sucesso!');
+  } catch {
+    hideLoading();
+    showToast('Erro de conexão com o backend.', 'error');
+  }
+}
+
+async function corrigirTexto() {
+  const texto = document.getElementById('texto-corrigir').value.trim();
+  const banca = document.getElementById('banca').value;
+  if (texto.length < 100) { showToast('A redação deve ter pelo menos 100 caracteres.', 'error'); return; }
+
+  showLoading('corrigir');
+
+  try {
+    const res = await fetch(API_BASE + '/correct', {
+      method: 'POST',
+      headers: obterHeaders(),
+      body: JSON.stringify({ texto, banca })
+    });
+    
+    let json = null;
+    try { json = await res.json(); } catch(e) {}
+    
+    hideLoading();
+
+    if (await handleResponseError(res, json)) return;
+
+    const d = json.dados;
+    document.getElementById('resultado-corrigir').style.display = 'block';
+    document.getElementById('nota-geral-display').textContent = d.nota_geral || '—';
+    document.getElementById('nota-label-display').textContent = banca;
+    document.getElementById('resumo-geral').textContent = d.resumo_geral || '';
+
+    const compList = document.getElementById('competencias-list');
+    compList.innerHTML = (d.competencias || []).map(c => `
+      <div class="competencia-card">
+        <div class="competencia-header">
+          <span class="competencia-nome">${escapeHtml(c.nome)}</span>
+          <span class="competencia-nota">${escapeHtml(c.nota)}</span>
+        </div>
+        <div class="competencia-body">${escapeHtml(c.comentario)}</div>
+        <div class="tag-list">
+          ${(c.pontos_positivos||[]).map(p=>`<span class="tag pos"><i class="ti ti-check" aria-hidden="true"></i> ${escapeHtml(p)}</span>`).join('')}
+          ${(c.pontos_negativos||[]).map(p=>`<span class="tag neg"><i class="ti ti-x" aria-hidden="true"></i> ${escapeHtml(p)}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    const errosList = document.getElementById('erros-list');
+    const erros = d.erros_gramaticais || [];
+    if (erros.length) {
+      errosList.innerHTML = erros.map(e => `
+        <div class="erro-item">
+          <div class="erro-original"><i class="ti ti-x" aria-hidden="true"></i> ${escapeHtml(e.trecho_original)}</div>
+          <div class="erro-corrigido"><i class="ti ti-check" aria-hidden="true"></i> ${escapeHtml(e.sugestao_corrigida)}</div>
+          <div class="erro-exp">${escapeHtml(e.explicacao)}</div>
+        </div>
+      `).join('');
+    } else {
+      errosList.innerHTML = '<p style="font-size:13px;color:var(--text3);">Nenhum erro gramatical encontrado.</p>';
+    }
+
+    const sugestoesList = document.getElementById('sugestoes-list');
+    sugestoesList.innerHTML = (d.sugestoes_de_melhoria || []).map(s =>
+      `<div style="font-size:13px;color:var(--text2);display:flex;gap:8px;align-items:flex-start;"><i class="ti ti-arrow-right" style="font-size:14px;margin-top:2px;flex-shrink:0;color:var(--text3);" aria-hidden="true"></i><span>${escapeHtml(s)}</span></div>`
+    ).join('');
+
+    document.getElementById('texto-revisado').textContent = d.texto_revisado || '';
+    document.getElementById('resultado-corrigir').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('Correção concluída!');
+  } catch {
+    hideLoading();
+    showToast('Erro de conexão com o backend.', 'error');
+  }
+}
+
+// Inicializações Automáticas
+renderSavedList();
+carregarChavePessoalNaInterface();
+</script>
+</body>
+</html>
